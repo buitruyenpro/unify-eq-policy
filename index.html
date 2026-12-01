@@ -27,7 +27,7 @@
 <meta content="UNIFY Audio Apps" name="apple-mobile-web-app-title"/>
 <meta content="website" property="og:type"/>
 <meta content="UNIFY Audio Apps — Choose Your Sound" property="og:title"/>
-<meta content="Explore UNIFY Hi-Res Music Player Pro and UNIFY Equalizer Bass Booster for Android." property="og:description"/>
+<meta content="Explore UNIFY Hi-Res Music Player Pro and UNIFY Equalizer &amp; Bass Booster for Android." property="og:description"/>
 <meta content="https://unifyplayer.online/" property="og:url"/>
 <meta content="https://unifyplayer.online/unify-site-icon.png" property="og:image"/>
 <meta content="512" property="og:image:width"/>
@@ -36,7 +36,11 @@
 <meta content="UNIFY Audio Apps — Choose Your Sound" name="twitter:title"/>
 <meta content="Premium music playback or professional sound enhancement — choose the UNIFY app built for you." name="twitter:description"/>
 <meta content="https://unifyplayer.online/unify-site-icon.png" name="twitter:image"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://unifyplayer.online/#website","name":"UNIFY Audio Apps","url":"https://unifyplayer.online/","description":"Official home of UNIFY Hi-Res Music Player Pro and UNIFY Equalizer Bass Booster.","publisher":{"@id":"https://unifyplayer.online/#organization"}},{"@type":"Organization","@id":"https://unifyplayer.online/#organization","name":"3D Audio Labs","url":"https://unifyplayer.online/","logo":{"@type":"ImageObject","url":"https://unifyplayer.online/unify-site-icon.png","width":512,"height":512}},{"@type":"ItemList","name":"UNIFY Android Audio Apps","numberOfItems":2,"itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"SoftwareApplication","name":"UNIFY Hi-Res Music Player Pro","applicationCategory":"MultimediaApplication","operatingSystem":"Android","url":"https://unifyplayer.online/unify-music-home-page.html","image":"https://unifyplayer.online/unify-music-assets/images/unify-music-themes-player.webp","description":"A Hi-Res Android music player for local music, Google Drive, Dropbox, WebDAV and SMB/NAS libraries."}},{"@type":"ListItem","position":2,"item":{"@type":"SoftwareApplication","name":"UNIFY Equalizer Bass Booster","applicationCategory":"MultimediaApplication","operatingSystem":"Android","url":"https://unifyplayer.online/unify-eq-home-page.html","image":"https://unifyplayer.online/unify-eq-assets/images/unify-eq-graphic-equalizer.webp","description":"A professional Android equalizer with 31-band EQ, bass enhancement, AI mastering, 3D audio and Community Presets."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://unifyplayer.online/#website","name":"UNIFY Audio Apps","url":"https://unifyplayer.online/","description":"Official home of UNIFY Hi-Res Music Player Pro and UNIFY Equalizer & Bass Booster.","publisher":{"@id":"https://unifyplayer.online/#organization"}},{"@type":"Organization","@id":"https://unifyplayer.online/#organization","name":"UNIFY Audio Labs","url":"https://unifyplayer.online/","logo":{"@type":"ImageObject","url":"https://unifyplayer.online/unify-site-icon.png","width":512,"height":512},"email":"unifyeq@gmail.com"},{"@type":"ItemList","name":"UNIFY Android Audio Apps","numberOfItems":2,"itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"SoftwareApplication","name":"UNIFY Hi-Res Music Player Pro","applicationCategory":"MultimediaApplication","operatingSystem":"Android","url":"https://unifyplayer.online/unify-music-home-page.html","image":"https://unifyplayer.online/unify-music-assets/images/unify-music-themes-player.webp","description":"A Hi-Res Android music player for local music, Google Drive, Dropbox, WebDAV and SMB/NAS libraries."}},{"@type":"ListItem","position":2,"item":{"@type":"SoftwareApplication","name":"UNIFY Equalizer & Bass Booster","applicationCategory":"MultimediaApplication","operatingSystem":"Android","url":"https://unifyplayer.online/unify-eq-home-page.html","image":"https://unifyplayer.online/unify-eq-assets/images/unify-eq-graphic-equalizer.webp","description":"An Android equalizer with free 16-band EQ, Premium 31-band EQ, bass and volume boost, AI mastering, 3D audio, 17 visualizer styles and optional Community Presets.","downloadUrl":"https://play.google.com/store/apps/details?id=com.unify.equalizer"}}]}]}</script>
+<meta name="author" content="UNIFY Audio Labs"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap"/>
 <style>
     :root{
       color-scheme:dark;
@@ -66,7 +70,7 @@
         radial-gradient(circle at 10% 10%,rgba(0,234,255,.08),transparent 28rem),
         radial-gradient(circle at 90% 85%,rgba(255,0,173,.09),transparent 30rem),
         var(--bg);
-      font-family:Inter,Manrope,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
       -webkit-font-smoothing:antialiased;
       text-rendering:optimizeLegibility;
     }
@@ -200,7 +204,7 @@
       margin:20px auto 20px;
       font-size:clamp(3.3rem,8.2vw,8.4rem);
       line-height:.89;
-      letter-spacing:-.075em;
+      letter-spacing:-.045em;
       font-weight:780;
     }
 
@@ -412,8 +416,8 @@
     h2{
       margin:5px 0 7px;
       font-size:clamp(1.35rem,2.5vw,2.25rem);
-      line-height:1.03;
-      letter-spacing:-.045em;
+      line-height:1.15;
+      letter-spacing:-.025em;
     }
 
     .card-desc{
@@ -492,7 +496,7 @@
         0 0 60px color-mix(in srgb,var(--accent) 8%,transparent);
     }
 
-    .app-card:hover .media picture{display:block;width:100%;height:100%}.media img{
+    .app-card:hover .media img{
       transform:scale(1.035);
       filter:saturate(1.06) contrast(1.02);
     }
@@ -609,7 +613,10 @@
   
 .media picture{background:linear-gradient(135deg,rgba(255,255,255,.035),rgba(255,255,255,.012))}
 .media img[alt]{color:#9aa4b5}
-</style>
+
+    .card-body>div{min-width:0}
+    .card-body h2{overflow-wrap:break-word}
+    </style>
 </head>
 <body>
 <div class="site-shell">
@@ -618,7 +625,7 @@
 <img alt="" height="42" src="unify-site-icon.png" width="42"/>
 <div>
 <strong>UNIFY AUDIO APPS</strong>
-<span>OFFICIAL · 3D AUDIO LABS</span>
+<span>OFFICIAL · UNIFY AUDIO LABS</span>
 </div>
 </a>
 <div class="topbar-right">
@@ -684,9 +691,9 @@
 </a>
 </article>
 <article class="app-card eq">
-<a aria-label="Explore UNIFY Equalizer Bass Booster" class="card-link" href="unify-eq-home-page.html">
+<a aria-label="Explore UNIFY Equalizer &amp; Bass Booster" class="card-link" href="unify-eq-home-page.html">
 <div class="media">
-<picture><source srcset="unify-eq-assets/images/unify-eq-community-presets.webp" type="image/webp"/><img alt="UNIFY Equalizer Bass Booster showing professional 16-band and 31-band graphic equalizer controls" decoding="async" height="500" loading="eager" src="unify-eq-assets/images/unify-eq-graphic-equalizer.webp" width="512"/></picture>
+<picture><source srcset="unify-eq-assets/images/unify-eq-community-presets.webp" type="image/webp"/><img alt="UNIFY Equalizer &amp; Bass Booster showing professional 16-band and 31-band graphic equalizer controls" decoding="async" height="500" loading="eager" src="unify-eq-assets/images/unify-eq-graphic-equalizer.webp" width="512"/></picture>
 <div class="media-badge"><i aria-hidden="true"></i> Shape every frequency</div>
 <div aria-hidden="true" class="visual-bars">
 <span style="--h:10px;--d:-.5s"></span>
@@ -702,13 +709,15 @@
 <img alt="" class="app-icon" height="66" src="unify-eq-assets/images/unify-eq-app-icon-192.png" width="66"/>
 <div>
 <div class="app-type">Professional Android sound engine</div>
-<h2>UNIFY Equalizer<br/>Bass Booster</h2>
+<h2>UNIFY Equalizer<br/>&amp; Bass Booster</h2>
 <p class="card-desc">
-                  Elevate sound with 16/31-band equalization, bass enhancement, AI mastering, dynamics, spatial audio and optional Community Presets.
+                  Shape sound with free 16-band EQ, Premium 31-band EQ, bass and volume boost, AI mastering, spatial audio, 17 visualizer styles and optional Community Presets.
                 </p>
 </div>
 <div aria-label="UNIFY Equalizer highlights" class="feature-row">
-<span>16/31-Band EQ</span>
+<span>16-Band EQ · Free</span>
+<span>31-Band EQ · Premium</span>
+<span>17 Visualizers</span>
 <span>Smart Bass</span>
 <span>AI Mastering</span>
 <span>Spatial Motion</span>
@@ -743,11 +752,11 @@
 </section>
 </main>
 <footer>
-<span>© 2026 3D Audio Labs · UNIFY Audio Apps</span>
+<span>© 2026 UNIFY Audio Labs · UNIFY Audio Apps</span>
 <nav aria-label="App legal pages" class="footer-links">
 <a href="unify-music-privacy.html">Music Privacy</a>
 <a href="unify-eq-privacy.html">EQ Privacy</a>
-<a href="mailto:namtruyenpro95@gmail.com">Support</a>
+<a href="mailto:unifyeq@gmail.com">EQ Support</a>
 </nav>
 </footer>
 </div>
