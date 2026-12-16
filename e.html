@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#F4F6FA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1116" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="An EQ for SONIQ">
+<meta property="og:description" content="Open this shared EQ in SONIQ on Android.">
+<title>SONIQ · Shared EQ</title>
+<!--
+  SONIQ shared-EQ page: https://unifyplayer.online/e#SQ1:<code>
+  The code sits after "#", so it never reaches the server: this page only reads
+  it in the browser to show what was shared and to hand it to the app.
+  With SONIQ installed and the domain verified (/.well-known/assetlinks.json),
+  Android opens such links straight in the app and this page is not shown.
+-->
+<style>
+  :root {
+    --bg: #F4F6FA; --card: #FFFFFF; --ink: #111418; --subtle: #5F6672; --line: rgba(17,20,24,.08);
+    --accent: #0A68F5; --accent-ink: #FFFFFF; --chip: rgba(10,104,245,.08); --warn: #B3261E;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0E1116; --card: #171B22; --ink: #ECEFF4; --subtle: #9AA3B2; --line: rgba(236,239,244,.10);
+      --accent: #75A9FF; --accent-ink: #0B1220; --chip: rgba(117,169,255,.14); --warn: #F2B8B5;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); }
+  body {
+    font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased; min-height: 100vh; display: flex; justify-content: center;
+    padding: max(28px, env(safe-area-inset-top)) 18px max(28px, env(safe-area-inset-bottom));
+  }
+  main { width: 100%; max-width: 440px; }
+  .brand { display: flex; align-items: center; gap: 10px; margin: 4px 4px 22px; }
+  .mark {
+    width: 34px; height: 34px; border-radius: 10px; background: var(--accent); display: grid; place-items: center;
+  }
+  .mark svg { width: 20px; height: 20px; }
+  .brand b { font-size: 19px; letter-spacing: .08em; }
+  .brand span { color: var(--subtle); font-size: 13px; display: block; letter-spacing: 0; margin-top: -2px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 22px 20px 20px;
+    box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 28px rgba(0,0,0,.05);
+  }
+  .eyebrow { color: var(--subtle); font-size: 13px; font-weight: 600; letter-spacing: .02em; margin: 0 0 6px; }
+  h1 { font-size: 24px; line-height: 1.2; margin: 0 0 12px; word-break: break-word; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px; padding: 0; list-style: none; }
+  .chips li { background: var(--chip); color: var(--accent); font-size: 13px; font-weight: 600; padding: 5px 10px; border-radius: 999px; }
+  .lead { color: var(--subtle); margin: 0 0 18px; }
+  .actions { display: grid; gap: 10px; }
+  .btn {
+    display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 18px;
+    border-radius: 14px; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer;
+    border: 1px solid var(--line); background: transparent; color: var(--ink);
+  }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+  .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .steps { margin: 20px 4px 0; color: var(--subtle); font-size: 14px; }
+  .steps b { color: var(--ink); font-weight: 600; }
+  .status { margin: 12px 2px 0; font-size: 14px; color: var(--accent); text-align: center; }
+  .status:empty { display: none; }
+  .problem h1 { font-size: 21px; }
+  .problem .lead { color: var(--ink); }
+  .note { color: var(--subtle); font-size: 12.5px; margin: 22px 6px 0; text-align: center; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">
+    <div class="mark" aria-hidden="true">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="color:var(--accent-ink)">
+        <path d="M3 7v6M7 4v12M11 8v4M15 5v10"/>
+      </svg>
+    </div>
+    <div><b>SONIQ</b><span data-t="tagline"></span></div>
+  </div>
+
+  <section class="card" id="shared" hidden>
+    <p class="eyebrow" data-t="eyebrow"></p>
+    <h1 id="name"></h1>
+    <ul class="chips" id="chips"></ul>
+    <p class="lead" id="lead"></p>
+    <div class="actions">
+      <a class="btn primary" id="open" href="#" hidden></a>
+      <a class="btn" id="install" href="https://play.google.com/store/apps/details?id=com.equalizer.parametriceq" rel="noopener"></a>
+      <button class="btn" id="copy" type="button"></button>
+    </div>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="card problem" id="problem" hidden>
+    <h1 id="problem-title"></h1>
+    <p class="lead" id="problem-text"></p>
+    <div class="actions">
+      <a class="btn primary" id="problem-install" href="https://play.google.com/store/apps/details?id=com.equalizer.parametriceq" rel="noopener"></a>
+    </div>
+  </section>
+
+  <p class="steps" id="steps" hidden></p>
+  <p class="note" data-t="privacy"></p>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var PACKAGE = "com.equalizer.parametriceq";
+  var PLAY = "https://play.google.com/store/apps/details?id=" + PACKAGE;
+  var ALPHABET = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ$*+-./:";
+
+  var TEXT = {
+    en: {
+      title: "SONIQ · Shared EQ", tagline: "Equalizer for Android",
+      eyebrow: "Someone shared an EQ with you", untitled: "Untitled EQ",
+      lead: "Open it in SONIQ to see it next to your current sound, listen, then apply or keep it in My Setups.",
+      leadOther: "SONIQ is an Android app. Open this link on an Android phone to try the EQ.",
+      open: "Open in SONIQ", install: "Get SONIQ on Google Play", copy: "Copy link", copied: "Link copied",
+      copyFailed: "Couldn’t copy. Press and hold the address bar to copy the link.",
+      steps: "Already have SONIQ? Copy the link, then in SONIQ go to <b>Presets → Transfer → Receive EQ from QR code → Paste link or code</b>.",
+      graphic: "%d-band Graphic EQ", parametric: "Parametric EQ", stacked: "Graphic + Parametric",
+      preamp: "Preamp %s dB", separate: "Separate L/R",
+      noCodeTitle: "No EQ in this link",
+      noCode: "This link doesn’t carry a SONIQ EQ. Ask for the link again, or scan the QR code in SONIQ.",
+      damagedTitle: "This link is incomplete",
+      damaged: "Part of the EQ code is missing or changed. Ask for the link again, or scan the QR code in SONIQ.",
+      newerTitle: "Made with a newer SONIQ",
+      newer: "This EQ needs a newer version of SONIQ. Update the app, then open the link again.",
+      update: "Update SONIQ on Google Play",
+      privacy: "The EQ code stays in your browser: the part after “#” is never sent to this website."
+    },
+    vi: {
+      title: "SONIQ · EQ được chia sẻ", tagline: "Bộ chỉnh âm cho Android",
+      eyebrow: "Có người vừa chia sẻ một EQ với bạn", untitled: "EQ chưa đặt tên",
+      lead: "Mở trong SONIQ để so với âm thanh hiện tại, nghe thử, rồi áp dụng hoặc lưu vào Setup của tôi.",
+      leadOther: "SONIQ là ứng dụng Android. Hãy mở liên kết này trên điện thoại Android để dùng thử EQ.",
+      open: "Mở trong SONIQ", install: "Tải SONIQ trên Google Play", copy: "Sao chép liên kết", copied: "Đã sao chép liên kết",
+      copyFailed: "Chưa sao chép được. Hãy nhấn giữ thanh địa chỉ để sao chép liên kết.",
+      steps: "Đã có SONIQ? Sao chép liên kết, rồi trong SONIQ vào <b>Preset → Chuyển → Nhận EQ từ mã QR → Dán liên kết hoặc mã</b>.",
+      graphic: "Graphic EQ %d dải", parametric: "Parametric EQ", stacked: "Graphic + Parametric",
+      preamp: "Preamp %s dB", separate: "L/R riêng",
+      noCodeTitle: "Liên kết này không có EQ",
+      noCode: "Liên kết không chứa EQ của SONIQ. Hãy xin lại liên kết, hoặc quét mã QR trong SONIQ.",
+      damagedTitle: "Liên kết bị thiếu",
+      damaged: "Một phần mã EQ bị thiếu hoặc bị đổi. Hãy xin lại liên kết, hoặc quét mã QR trong SONIQ.",
+      newerTitle: "Tạo bằng SONIQ mới hơn",
+      newer: "EQ này cần phiên bản SONIQ mới hơn. Hãy cập nhật ứng dụng rồi mở lại liên kết.",
+      update: "Cập nhật SONIQ trên Google Play",
+      privacy: "Mã EQ chỉ nằm trong trình duyệt của bạn: phần sau dấu “#” không bao giờ được gửi lên trang web này."
+    }
+  };
+  var lang = /^vi\b/i.test(navigator.language || "") ? "vi" : "en";
+  var t = TEXT[lang];
+  document.documentElement.lang = lang;
+  document.title = t.title;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-t]"), function (el) {
+    el.textContent = t[el.getAttribute("data-t")];
+  });
+
+  // ---- Code: the same format SONIQ writes (EqShareCodec, envelope v1) ----
+  function findCode(text) {
+    var match = /SQ(\d{1,3}):([0-9A-Z$*+\-.\/:]*)/.exec(text.toUpperCase());
+    return match ? { envelope: parseInt(match[1], 10), payload: match[2], text: "SQ" + match[1] + ":" + match[2] } : null;
+  }
+  function base43(text) {
+    if (text.length % 3 === 1) return null;
+    var out = [];
+    for (var i = 0; i < text.length; i += 3) {
+      var a = ALPHABET.indexOf(text[i]), b = ALPHABET.indexOf(text[i + 1]);
+      if (a < 0 || b < 0) return null;
+      if (i + 2 < text.length) {
+        var c = ALPHABET.indexOf(text[i + 2]);
+        if (c < 0) return null;
+        var v = a + b * 43 + c * 43 * 43;
+        if (v > 0xFFFF) return null;
+        out.push(v >> 8, v & 0xFF);
+      } else {
+        var w = a + b * 43;
+        if (w > 0xFF) return null;
+        out.push(w);
+      }
+    }
+    return out;
+  }
+  function crc16(bytes, length) {
+    var crc = 0xFFFF;
+    for (var i = 0; i < length; i++) {
+      crc ^= bytes[i] << 8;
+      for (var k = 0; k < 8; k++) crc = (crc & 0x8000 ? (crc << 1) ^ 0x1021 : crc << 1) & 0xFFFF;
+    }
+    return crc;
+  }
+  /** Only the header: enough to describe the EQ. SONIQ itself checks the rest. */
+  function readHeader(code) {
+    if (code.envelope > 1) return { newer: true };
+    var bytes = base43(code.payload);
+    if (!bytes || bytes.length < 4) return null;
+    if (bytes[0] > 1) return { newer: true };
+    var bodyLength = bytes.length - 2;
+    if (crc16(bytes, bodyLength) !== ((bytes[bodyLength] << 8) | bytes[bodyLength + 1])) return null;
+    var at = 1, flags = bytes[at++];
+    if (flags & 0x80) return null;
+    var mode = flags & 0x03;
+    if (mode > 2) return null;
+    var info = { mode: mode, preamp: null, name: "", bands: null, separate: (flags & 0x60) !== 0 };
+    if (flags & 0x08) { var p = bytes[at++]; info.preamp = (p > 127 ? p - 256 : p) / 10; }
+    if (flags & 0x10) {
+      var length = bytes[at++];
+      if (!length || at + length > bodyLength) return null;
+      try {
+        info.name = new TextDecoder("utf-8", { fatal: true }).decode(new Uint8Array(bytes.slice(at, at + length)));
+      } catch (e) { return null; }
+      at += length;
+    }
+    if (mode !== 1 && at < bodyLength) info.bands = [5, 10, 15, 31][bytes[at]] || null;
+    return info;
+  }
+  function format(template, value) { return template.replace(/%[ds]/, value); }
+
+  var source = "";
+  try { source = decodeURIComponent(location.hash.slice(1)); } catch (e) { source = location.hash.slice(1); }
+  if (!findCode(source)) source = new URLSearchParams(location.search).get("c") || source;
+  var code = findCode(source);
+  var header = code ? readHeader(code) : null;
+  var android = /Android/i.test(navigator.userAgent || "");
+
+  function showProblem(title, text, button) {
+    document.getElementById("problem-title").textContent = title;
+    document.getElementById("problem-text").textContent = text;
+    var install = document.getElementById("problem-install");
+    install.textContent = button;
+    install.href = PLAY;
+    document.getElementById("problem").hidden = false;
+  }
+
+  if (!code) { showProblem(t.noCodeTitle, t.noCode, t.install); return; }
+  if (!header) { showProblem(t.damagedTitle, t.damaged, t.install); return; }
+  if (header.newer) { showProblem(t.newerTitle, t.newer, t.update); return; }
+
+  var canonical = "https://unifyplayer.online/e#" + code.text;
+  if (location.hash.slice(1) !== code.text && history.replaceState) {
+    try { history.replaceState(null, "", "/e#" + code.text); } catch (e) {}
+  }
+
+  document.getElementById("name").textContent = header.name || t.untitled;
+  var chips = [];
+  if (header.mode === 0) chips.push(header.bands ? format(t.graphic, header.bands) : "Graphic EQ");
+  if (header.mode === 1) chips.push(t.parametric);
+  if (header.mode === 2) chips.push(t.stacked);
+  if (header.preamp !== null) chips.push(format(t.preamp, (header.preamp > 0 ? "+" : "") + header.preamp.toFixed(1)));
+  if (header.separate) chips.push(t.separate);
+  var list = document.getElementById("chips");
+  chips.forEach(function (label) {
+    var li = document.createElement("li");
+    li.textContent = label;
+    list.appendChild(li);
+  });
+
+  document.getElementById("lead").textContent = android ? t.lead : t.leadOther;
+  var open = document.getElementById("open");
+  open.textContent = t.open;
+  if (android) {
+    // Chrome-style intent link: opens SONIQ with the code, or Google Play if
+    // the app is missing. The code's characters need no escaping here.
+    open.href = "intent://unifyplayer.online/e?c=" + code.text +
+      "#Intent;scheme=https;package=" + PACKAGE +
+      ";S.browser_fallback_url=" + encodeURIComponent(PLAY) + ";end";
+    open.hidden = false;
+  }
+  var install = document.getElementById("install");
+  install.textContent = t.install;
+
+  var status = document.getElementById("status");
+  var copy = document.getElementById("copy");
+  copy.textContent = t.copy;
+  copy.addEventListener("click", function () {
+    function done(ok) { status.textContent = ok ? t.copied : t.copyFailed; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(canonical).then(function () { done(true); }, function () { done(false); });
+    } else {
+      done(false);
+    }
+  });
+
+  var steps = document.getElementById("steps");
+  steps.innerHTML = t.steps;
+  steps.hidden = !android;
+  document.getElementById("shared").hidden = false;
+})();
+</script>
+</body>
+</html>
